@@ -1,0 +1,16 @@
+OPT-DEV-001 operator packet
+
+Authoritative baseline payload:
+- use files/model.yaml as the verbatim accepted baseline model source
+- use files/poc3_hr_all.txt as the exact 533-point frequency vector
+- do not substitute fallback frequency vectors when reproducing the baseline
+
+Interface lock:
+- optimizer-owned bridge only
+- bridge may call only os_lem.api.run_simulation(model_dict, frequencies_hz)
+- no direct parser / assembly / solve internal calls from optimizer code
+
+Phase-1 restrictions:
+- no resonator / tuned pipe
+- no topology mutation
+- no invented source/tap-position variable

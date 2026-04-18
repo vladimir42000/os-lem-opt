@@ -1,0 +1,40 @@
+packet_name=opt_dev_001_input_packet_20260418_165802
+created_at=20260418_165802
+oslem_repo=/home/vdemian/Documents/Projects/os-lem
+pinned_branch_expected=proof/poc3-blh-benchmark-pass1
+current_branch=chore/public-v0.3.0-release-truth-alignment-wrong-base
+pinned_commit_expected=ecec068
+current_head_short=ecec068
+model_source_rel=proof/poc3_blh_benchmark_pass1/model.yaml
+frequency_source_rel=proof/poc3_blh_benchmark_pass1/source_inputs/poc3_hr_all.txt
+archive_path=/home/vdemian/Documents/Projects/os-lem-opt/operator_packets/opt_dev_001_input_packet_20260418_165802.tar.gz
+
+git_status_short<<'EOF_STATUS'
+?? .aider.tags.cache.v4/
+?? oslem_public_truth_probe.txt
+?? proof/poc3_blh_benchmark_pass1/mouth_observation_convention_sensitivity_report.json
+?? proof/poc3_blh_benchmark_pass1/mouth_observation_convention_sensitivity_report.md
+?? proof/poc3_blh_benchmark_pass1/mouth_superposition_semantics_isolation_report.json
+?? proof/poc3_blh_benchmark_pass1/mouth_superposition_semantics_isolation_report.md
+?? proof/poc3_blh_benchmark_pass1/three_way_plots/
+?? proof/tqwt_side_resonator_optimization_probe_bounded_local_refinement_pass1_report.json
+?? proof/tqwt_side_resonator_optimization_probe_bounded_local_refinement_pass1_report.md
+?? proof/tqwt_side_resonator_optimization_probe_phase1_coarse_search_report.json
+?? proof/tqwt_side_resonator_optimization_probe_phase1_coarse_search_report.md
+?? proof/tqwt_side_resonator_optimization_probe_repeatability_and_budget_sensitivity_report.json
+?? proof/tqwt_side_resonator_optimization_probe_repeatability_and_budget_sensitivity_report.md
+?? v0_6_close_decision_freeze_probe.txt
+?? v0_6_close_readiness_and_control_plane_alignment_probe.txt
+?? v0_6_poc3_benchmark_analysis_and_known_limitations_probe.txt
+?? v0_6_poc3_mouth_convention_sensitivity_note_probe.txt
+?? v0_6_poc3_mouth_observation_convention_sensitivity_probe.txt
+?? v0_6_poc3_mouth_superposition_semantics_isolation_probe.txt
+?? v0_6_tqwt_side_resonator_optimization_probe_bounded_local_refinement_definition_probe.txt
+?? v0_6_tqwt_side_resonator_optimization_probe_bounded_local_refinement_pass1_probe.txt
+?? v0_6_tqwt_side_resonator_optimization_probe_definition_probe.txt
+?? v0_6_tqwt_side_resonator_optimization_probe_local_refinement_pass1_note_probe.txt
+?? v0_6_tqwt_side_resonator_optimization_probe_phase1_coarse_search_probe.txt
+?? v0_6_tqwt_side_resonator_optimization_probe_phase1_note_probe.txt
+?? v0_6_tqwt_side_resonator_optimization_probe_repeatability_and_budget_sensitivity_probe.txt
+?? v0_6_tqwt_side_resonator_optimization_probe_robustness_note_probe.txt
+EOF_STATUS

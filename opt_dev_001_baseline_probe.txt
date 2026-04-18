@@ -1,0 +1,17 @@
+optimizer_git_present=False
+optimizer_branch=UNKNOWN_NOT_A_GIT_REPO
+optimizer_head_short=UNKNOWN_NOT_A_GIT_REPO
+pinned_oslem_git_present=True
+pinned_oslem_branch=chore/public-v0.3.0-release-truth-alignment-wrong-base
+pinned_oslem_head_short=ecec068
+bridge_only_imports_api=True
+imports_parser_internal=False
+imports_assembly_internal=False
+imports_solve_internal=False
+uses_get_series_spl_total=True
+uses_direct_result_series_indexing=False
+forbidden_source_position_token_present=False
+forbidden_resonator_token_present=False
+runtime_missing_dependencies=scipy,matplotlib
+baseline_summary_present=False
+baseline_run_status=blocked_before_summary
