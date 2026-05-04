@@ -10,8 +10,16 @@ from os_lem_opt.opt_dev_004.config import (
     ResonatorVariableSpec,
 )
 
-PATCH_NAME = "opt-dev-006-real-example-single-resonator-poc"
-REAL_EXAMPLE_BASENAME = "AiyTQWT.txt"
+PATCH_NAME = "fix-opt-dev-006-consume-gdn13-cone-excursion-surface-gated-rerun"
+REAL_EXAMPLE_BASENAME = "AiyTQWTc.txt"
+ACCEPTED_OSLEM_COMMIT_SHORT = "04a826e"
+ACCEPTED_GDN13_CASE_ID = "gdn13_offset_tqwt"
+ACCEPTED_SPL_OBSERVABLE = "spl_total_diagnostic"
+ACCEPTED_IMPEDANCE_OBSERVABLE = "abs(zin_complex_ohm) electrical impedance magnitude Ze"
+ACCEPTED_CONE_EXCURSION_CONVENTION = "abs(cone_displacement_m) * 1e3"
+ACCEPTED_SPL_REFERENCE = "HornResp SPL column"
+ACCEPTED_SOLVER_CALLABLE = "os_lem.api.run_simulation"
+ACCEPTED_OWNER = "os-lem"
 DEFAULT_RANDOM_SEED = 20260423
 DEFAULT_SEARCH_BUDGET = 24
 MAX_SEARCH_BUDGET = 24
@@ -20,6 +28,10 @@ BASELINE_RESONATOR_ABSENT = True
 OPTIONAL_RESONATOR_SLOT_ID = DEFAULT_RESONATOR_SLOT_SPEC.slot_id
 PROBLEM_REGION_LOW_HZ = 260.0
 PROBLEM_REGION_HIGH_HZ = 340.0
+
+# Checkpoint metadata only.  This repair does not normalize a real example in
+# OPT; it consumes os-lem-owned model_dict and frequencies_hz from the 04a826e
+# packet before running the already accepted single optional resonator surface.
 ACCEPTED_NODE_MAPPING = {
     "S1": "rear",
     "S2": "throat",
@@ -42,7 +54,7 @@ class RealExampleNormalizationConfig:
             "baseline_resonator": "absent",
             "optional_resonator_slot_id": self.optional_resonator_slot_id,
             "downstream_split_ratio": float(self.downstream_split_ratio),
-            "normalization_convention": "downstream S2->S3 split into horn_seg1 + horn_seg2 by accepted downstream split ratio",
+            "normalization_convention": "checkpoint metadata only; repaired run consumes os-lem-owned normalized model packet and cone-excursion and performs no OPT-owned normalization",
         }
 
 

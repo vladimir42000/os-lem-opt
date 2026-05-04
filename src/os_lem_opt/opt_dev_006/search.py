@@ -11,13 +11,12 @@ from os_lem_opt.opt_dev_001.score import ScoreResult, compute_score
 from os_lem_opt.opt_dev_004.model_mutation import ResonatorMappingError
 
 from .config import DEFAULT_POC_CONFIG, PROBLEM_REGION_HIGH_HZ, PROBLEM_REGION_LOW_HZ, RealExamplePOCConfig
-from .normalization import NormalizationResult
 
 BridgeRunner = Callable[[dict[str, Any], np.ndarray], MinimalBridgePacket]
 
 
 class RealExamplePOCError(RuntimeError):
-    """Raised when the bounded OPT-DEV-006 PoC cannot be executed cleanly."""
+    """Raised when the bounded OPT-DEV-006 gated PoC cannot be executed cleanly."""
 
 
 @dataclass(frozen=True)
@@ -57,7 +56,7 @@ class CandidateEvaluation:
 
 @dataclass(frozen=True)
 class RealExamplePOCExecutionResult:
-    normalization_result: NormalizationResult
+    normalized_model_summary: dict[str, Any]
     config: RealExamplePOCConfig
     baseline_candidate: CandidateEvaluation
     best_candidate: CandidateEvaluation
@@ -89,16 +88,16 @@ class RealExamplePOCExecutionResult:
         if delta > 0.0:
             return (
                 f"best resonator-enabled candidate raised the 260-340 Hz minimum by {delta:.3f} dB versus baseline; "
-                "under the fixed OPT-DEV-006 score/constraint posture this indicates a bounded reduction of the ~300 Hz deep"
+                "under the repaired kernel-parity-gated OPT-DEV-006 posture this indicates a bounded reduction of the ~300 Hz deep"
             )
         return (
             f"best resonator-enabled candidate changed the 260-340 Hz minimum by {delta:.3f} dB versus baseline; "
-            "under the fixed OPT-DEV-006 score/constraint posture no bounded reduction of the ~300 Hz deep was observed"
+            "under the repaired kernel-parity-gated OPT-DEV-006 posture no bounded reduction of the ~300 Hz deep was observed"
         )
 
     def as_dict(self) -> dict[str, Any]:
         return {
-            "normalization": self.normalization_result.normalization_summary,
+            "normalization": dict(self.normalized_model_summary),
             "search_config": self.config.as_dict(),
             "baseline": self.baseline_candidate.as_dict(),
             "best_candidate": self.best_candidate.as_dict(),
@@ -155,18 +154,18 @@ def _build_candidate_packet(
     )
 
 
-def _append_resonator_term(candidate_model: dict[str, Any], radiator_id: str) -> None:
+def _append_resonator_term(candidate_model: dict[str, Any], radiator_id: str, spl_observable_id: str) -> None:
     observations = candidate_model.get("observations")
     if not isinstance(observations, list):
         raise RealExamplePOCError("model_dict['observations'] must be a list")
     for observation in observations:
-        if isinstance(observation, dict) and observation.get("id") == "spl_total":
+        if isinstance(observation, dict) and observation.get("id") == spl_observable_id:
             terms = observation.setdefault("terms", [])
             if not isinstance(terms, list):
-                raise RealExamplePOCError("observations[id=spl_total].terms must be a list")
+                raise RealExamplePOCError(f"observations[id={spl_observable_id}].terms must be a list")
             terms.append({"target": radiator_id, "distance": "1 m", "radiation_space": "2pi"})
             return
-    raise RealExamplePOCError("missing spl_total observation")
+    raise RealExamplePOCError(f"missing declared SPL observation {spl_observable_id!r}")
 
 
 def _apply_resonator_parameters(config: RealExamplePOCConfig, normalized_values: tuple[float, ...]) -> tuple[dict[str, float], dict[str, float], dict[str, str], dict[str, Any], dict[str, Any]]:
@@ -221,6 +220,7 @@ def apply_fixed_real_example_resonator_candidate(
     config: RealExamplePOCConfig,
     resonator_enabled: int,
     resonator_normalized_values: tuple[float, ...],
+    spl_observable_id: str = "spl_total",
 ) -> tuple[dict[str, Any], str | None, dict[str, float], dict[str, float], dict[str, str]]:
     if int(resonator_enabled) not in (0, 1):
         raise RealExamplePOCError("resonator_enabled must be 0 or 1")
@@ -228,14 +228,17 @@ def apply_fixed_real_example_resonator_candidate(
     if int(resonator_enabled) == 0:
         return candidate_model, None, {}, {}, {}
 
-    element_ids = {element.get("id") for element in candidate_model.get("elements", []) if isinstance(element, dict)}
+    elements = candidate_model.get("elements")
+    if not isinstance(elements, list):
+        raise RealExamplePOCError("normalized kernel model must contain an elements list")
+    element_ids = {element.get("id") for element in elements if isinstance(element, dict)}
     slot_spec = config.resonator_slot_spec
     if slot_spec.waveguide_id in element_ids or slot_spec.radiator_id in element_ids:
-        raise ResonatorMappingError("normalized baseline model already contains optional resonator ids")
+        raise ResonatorMappingError("kernel-normalized baseline model already contains optional resonator ids")
     normalized_map, physical_map, mapping_surface, waveguide, radiator = _apply_resonator_parameters(config, resonator_normalized_values)
-    candidate_model["elements"].append(waveguide)
-    candidate_model["elements"].append(radiator)
-    _append_resonator_term(candidate_model, slot_spec.radiator_id)
+    elements.append(waveguide)
+    elements.append(radiator)
+    _append_resonator_term(candidate_model, slot_spec.radiator_id, spl_observable_id)
     return candidate_model, slot_spec.slot_id, normalized_map, physical_map, mapping_surface
 
 
@@ -251,12 +254,14 @@ def _candidate_matrix(config: RealExamplePOCConfig) -> tuple[tuple[float, ...], 
 
 
 def run_real_example_single_resonator_poc(
-    normalization_result: NormalizationResult,
+    *,
+    normalized_model: dict[str, Any],
+    normalized_model_summary: dict[str, Any],
     frequencies_hz: np.ndarray,
     bridge_runner: BridgeRunner,
+    spl_observable_id: str = "spl_total",
     config: RealExamplePOCConfig = DEFAULT_POC_CONFIG,
 ) -> RealExamplePOCExecutionResult:
-    normalized_model = normalization_result.normalized_model
     baseline_packet = bridge_runner(deepcopy(normalized_model), frequencies_hz)
     baseline_candidate = _build_candidate_packet(
         candidate_id=-1,
@@ -281,6 +286,7 @@ def run_real_example_single_resonator_poc(
             config=config,
             resonator_enabled=1,
             resonator_normalized_values=normalized_values,
+            spl_observable_id=spl_observable_id,
         )
         packet = bridge_runner(candidate_model, frequencies_hz)
         evaluation = _build_candidate_packet(
@@ -313,7 +319,7 @@ def run_real_example_single_resonator_poc(
         raise RealExamplePOCError("search budget produced no resonator-enabled candidates")
 
     return RealExamplePOCExecutionResult(
-        normalization_result=normalization_result,
+        normalized_model_summary=normalized_model_summary,
         config=config,
         baseline_candidate=baseline_candidate,
         best_candidate=best_candidate,
