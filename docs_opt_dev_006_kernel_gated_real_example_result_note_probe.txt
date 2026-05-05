@@ -1,0 +1,49 @@
+patch_name=docs/opt-dev-006-kernel-gated-real-example-result-note
+repo_path=/home/vdemian/Documents/Projects/os-lem-opt
+current_branch=docs/opt-dev-006-kernel-gated-real-example-result-note
+current_head=d0a1fef
+targeted_check_result=passed
+touched_files_summary=docs/opt_dev_006_kernel_gated_real_example_result_note.md
+git_status_short_begin
+?? .opt_dev_005_doc_check_status.txt
+?? .venv/
+?? "Record the accepted provenance.txt"
+?? accepted_artifacts/
+?? artifacts/
+?? docs/
+?? docs_opt_dev_006_kernel_gated_real_example_result_note_probe.txt
+?? docs_opt_dev_006_kernel_gated_real_example_result_note_targeted_check.txt
+?? fix_opt_dev_006_cone_excursion_surface_targeted_check.log
+?? fix_opt_dev_006_gdn13_cone_excursion_surface_gated_rerun_probe.txt
+?? fix_opt_dev_006_gdn13_low_frequency_parity_gate_probe.txt
+?? fix_opt_dev_006_gdn13_model_packet_gated_rerun_probe.txt
+?? fix_opt_dev_006_kernel_parity_gated_rerun_probe.txt
+?? fix_opt_dev_006_model_packet_targeted_check.log
+?? fix_opt_dev_006_targeted_check.log
+?? inputs/
+?? operator_packets/oslem_opt_real_example_howto.tar.gz
+?? operator_packets/oslem_opt_real_example_howto/
+?? operator_packets/real_examples/AiyTQWP.aks
+?? operator_packets/real_examples/AiyTQWT.txt
+?? opt_dev_002_geometry_search_probe.txt
+?? opt_dev_003_geometry_plus_source_position_probe.txt
+?? opt_dev_004_optional_single_resonator_probe.txt
+?? opt_dev_004_optional_single_resonator_stage_note_probe.txt
+?? opt_dev_004_targeted_check_summary.json
+?? opt_dev_005_repeatability_probe.txt
+?? opt_dev_005_resonator_repeatability_budget_sensitivity_note_probe.txt
+?? opt_dev_005_targeted_check.log
+?? opt_dev_006_real_example_poc_probe.txt
+?? opt_dev_006_targeted_check.log
+?? out/
+?? src/os_lem_opt/opt_dev_006/__pycache__/kernel_parity.cpython-311.pyc
+?? tests/__pycache__/test_fix_opt_dev_006_gdn13_cone_excursion_surface_gate.cpython-311-pytest-9.0.3.pyc
+git_status_short_end
+git_diff_stat_begin
+
+git_diff_stat_end
+targeted_check_commands=step1_run_targeted_check.sh <repo> with grep checks for accepted provenance, scores, successful negative result, and no OPT-DEV-007 opening
+what_the_note_freezes=accepted kernel-gated OPT-DEV-006 result as a successful negative result: gates passed, resonator PoC executed, score_delta=0.0, no 260-340 Hz dip reduction
+known_caveat=this is a documentation-only checkpoint; it does not rerun optimization or regenerate artifacts
+expected_file_list=docs/opt_dev_006_kernel_gated_real_example_result_note.md
+suggested_next_audit_focus=verify the note preserves non-claims and does not imply OPT-DEV-007 or broader optimizer growth
